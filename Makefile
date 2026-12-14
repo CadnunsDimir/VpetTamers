@@ -20,9 +20,10 @@ ifeq ($(OS),Windows_NT)
     RM = del /Q 2>NUL || clean
 else
     # --- Configurações para Linux ---
-    # Usa o pkg-config para obter as flags de compilacao e bibliotecas nativas
-    INCLUDES = $(shell pkg-config --cflags sdl3 2>/dev/null)
-    LIBS = $(shell pkg-config --libs sdl3 2>/dev/null || echo LDFLAGS)
+    SDL_PREFIX = .deps/install
+    DEPS_STAMP = .deps/linux-dependencies-installed
+    INCLUDES = -I"$(SDL_PREFIX)/include"
+    LIBS = -L"$(SDL_PREFIX)/lib" -Wl,-rpath,'$$ORIGIN/../.deps/install/lib' -lSDL3_image -lSDL3
     EXE = $(TARGET)
     RM = rm -f
 endif
@@ -33,8 +34,15 @@ CFLAGS = -Wall -Wextra -g -O0 -O2 $(INCLUDES)
 # Regra padrao (executada ao rodar apenas 'make')
 all: $(EXE)
 
+# Baixa e compila SDL3 e SDL3_image localmente no Linux.
+ifneq ($(OS),Windows_NT)
+$(DEPS_STAMP): scripts/setup-linux.sh
+	bash scripts/setup-linux.sh
+endif
+
 # Compilacao do executavel
-$(EXE): $(SRCS) $(HDRS)
+$(EXE): $(SRCS) $(HDRS) $(if $(filter Windows_NT,$(OS)),,$(DEPS_STAMP))
+	mkdir -p $(dir $(EXE))
 	$(CC) $(CFLAGS) $(SRCS) -o $(EXE) $(LIBS)
 
 # Limpeza dos binarios gerados

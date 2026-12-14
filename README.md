@@ -7,6 +7,16 @@
 
 ---
 
+## Compilação no Linux
+
+Com `gcc`, `make`, `cmake` e `curl` ou `wget` instalados, execute na raiz do projeto:
+
+```sh
+make && ./build/VPetTamers
+```
+
+Na primeira execução, o `make` baixa SDL3 e SDL3_image e compila as bibliotecas em `.deps/`, sem instalá-las no sistema. As execuções seguintes reutilizam essas dependências locais. É necessário acesso à internet na primeira compilação.
+
 ## 1. Sobre o Projeto
 
 **V-Pet Tamers** é um RPG 2D com movimentação em grade e sistema de combate por turnos. Desenvolvido do zero em C puro com SDL3, o projeto tem como principal objetivo pedagógico demonstrar como um computador processa estruturas de dados, gerencia estados de execução e manipula posições de memória em tempo real.

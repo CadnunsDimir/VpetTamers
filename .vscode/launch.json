@@ -26,6 +26,26 @@
         }
       ],
       "preLaunchTask": "[CPP] Make"
+    },
+    {
+      "name": "Debug V-Pet Tamers (Linux)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/VPetTamers",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "setupCommands": [
+        {
+          "description": "Ativar Pretty Printing no GDB",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "[CPP] Make (Linux)"
     }
   ]
 }
