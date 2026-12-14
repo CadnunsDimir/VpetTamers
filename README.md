@@ -9,13 +9,33 @@
 
 ## Compilação no Linux
 
-Com `gcc`, `make`, `cmake` e `curl` ou `wget` instalados, execute na raiz do projeto:
+### Ubuntu / Debian
+
+1. Instale as ferramentas de compilação e as dependências nativas de vídeo e áudio do SDL3:
+
+```sh
+sudo apt update
+sudo apt install build-essential cmake git curl \
+  libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev \
+  libxi-dev libxinerama-dev libxss-dev libxkbcommon-dev libwayland-dev \
+  libdecor-0-dev libasound2-dev libpulse-dev libudev-dev \
+  libdbus-1-dev libibus-1.0-dev
+```
+
+2. Clone o repositório e entre na pasta do projeto:
+
+```sh
+git clone https://github.com/CadnunsDimir/VpetTamers.git
+cd VpetTamers
+```
+
+3. Compile e execute:
 
 ```sh
 make && ./build/VPetTamers
 ```
 
-Na primeira execução, o `make` baixa SDL3 e SDL3_image e compila as bibliotecas em `.deps/`, sem instalá-las no sistema. As execuções seguintes reutilizam essas dependências locais. É necessário acesso à internet na primeira compilação.
+Na primeira execução, o `make` baixa SDL3 e SDL3_image e compila as bibliotecas em `.deps/`, sem instalá-las no sistema. É necessário acesso à internet. Nas execuções seguintes, o `make` reutiliza essas dependências locais.
 
 ## 1. Sobre o Projeto
 
