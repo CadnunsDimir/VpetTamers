@@ -23,7 +23,7 @@ else
     SDL_PREFIX = .deps/install
     DEPS_STAMP = .deps/linux-dependencies-installed
     INCLUDES = -I"$(SDL_PREFIX)/include"
-    LIBS = -L"$(SDL_PREFIX)/lib" -Wl,-rpath,'$$ORIGIN/../.deps/install/lib' -lSDL3_image -lSDL3
+    LIBS = -L"$(SDL_PREFIX)/lib" -Wl,-rpath,'$$ORIGIN/../.deps/install/lib' -lSDL3_image -lSDL3 -lm
     EXE = $(TARGET)
     RM = rm -f
 endif
