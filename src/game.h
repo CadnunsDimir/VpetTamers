@@ -73,6 +73,7 @@ typedef struct {
     SDL_Texture* texture;
     int texture_col;
     int texture_row;
+    float scale;
 } VPet;
 
 typedef struct {

@@ -31,7 +31,6 @@ int main(int argc, char* argv[]) {
     SDL_Window* window = NULL;
     SDL_Renderer* renderer = NULL;
     SDL_Texture* game_logo = NULL;
-    SDL_Texture* tileset_texture = NULL;
     SDL_Gamepad* gamepad_connection = NULL;
     SDL_Surface *main_character_surface = NULL;
 
@@ -53,7 +52,7 @@ int main(int argc, char* argv[]) {
     int world_map[TOTAL_MAPS_COUNT][TILED_MAP_HEIGHT][TILED_MAP_WIDTH];
 
     MapState map_state = {
-        .tileset_texture = tileset_texture,
+        .tileset_texture = NULL,
         .world_map = world_map,
         .player_coordinates = { 5, 5 }, 
         .enemy_coordinates = { 0, 0 },
@@ -88,7 +87,8 @@ int main(int argc, char* argv[]) {
         .type = PET_BK_MBARACAJAMON,
         .texture_file = "assets/bk_mbaracajmon_bg_transparent_sprite.png",
         .texture_col = 0,
-        .texture_row = 4
+        .texture_row = 4,
+        .scale = 1.0f,
     };
 
     BattleSystem battle_system = {
@@ -126,7 +126,7 @@ int main(int argc, char* argv[]) {
         printf("Erro ao carregar logo\n");
     }
 
-    if (!LoadTileset(renderer, &tileset_texture, "assets/tile2map32.png")) {
+    if (!LoadTileset(renderer, &map_state.tileset_texture, "assets/tile2map32.png")) {
         printf("Erro ler tileset: %s\n", SDL_GetError());
         goto cleanup; // Usa rótulo de limpeza para não vazar recursos
     }
