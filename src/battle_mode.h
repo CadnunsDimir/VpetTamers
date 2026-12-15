@@ -10,14 +10,14 @@ void GridToIsometric(int grid_x, int grid_y, float tile_w, float tile_h, float o
     *out_y = (grid_x + grid_y) * (tile_h / 2.0f) + offset_y;
 }
 
-void RenderVpetBattleModeFromTexture(SDL_Renderer *renderer, Coordinates position, VPet *vpet, float scale){
+void RenderVpetBattleModeFromTexture(SDL_Renderer *renderer, Coordinates position, VPet *vpet){
     int full_image_w = 249;
     int full_image_h = 1003;
     int full_image_col = 2;
     int full_image_row = 5;
     int sprite_h = full_image_h / full_image_row;
     int sprite_w = full_image_w / full_image_col;
-    float sprite_scale = 0.4f; 
+    float sprite_scale = 0.8f;
 
     SDL_FRect src = {
         vpet->texture_col * sprite_w,
@@ -29,8 +29,8 @@ void RenderVpetBattleModeFromTexture(SDL_Renderer *renderer, Coordinates positio
     SDL_FRect dst = {
         position.x,
         position.y,
-        sprite_w * sprite_scale * scale,
-        sprite_h * sprite_scale * scale
+        sprite_w * sprite_scale * vpet->scale,
+        sprite_h * sprite_scale * vpet->scale
     };
 
     SDL_RenderTexture(
@@ -338,41 +338,43 @@ void RenderBattleScreen(SDL_Renderer* renderer, float screenWidth, float screenH
     );
 
     // --- Representação Visual das Entidades ---    
-    float dest_w = 64; // Largura final desenhada (80px)
-    float dest_h = 150; // Altura final desenhada (80px)
-    float sprite_scale = 2.5f;
+    
 
     CheckTexture(renderer, &battle->player);
     CheckTexture(renderer, &battle->enemy);    
 
     if (battle->current_state != BATTLE_STATE_WIN && battle->current_state != BATTLE_STATE_WIN_CLOSE_BATTLE)
     {
-
+        float dest_w = 32 * battle->enemy.scale; // Largura final desenhada (80px)
+        float dest_h = 75 * battle->enemy.scale; // Altura final desenhada (80px)
         // 1. Inimigo (Renderizado PRIMEIRO para ficar ao fundo)
        if(battle->enemy.texture) {
         Coordinates pos = {
             (oponentsPositioning.enemy.x + enemy_offset_x) - dest_w,
             (oponentsPositioning.enemy.y + enemy_offset_y) - dest_h
         };
-        RenderVpetBattleModeFromTexture(renderer, pos, &battle->enemy, sprite_scale);
+        RenderVpetBattleModeFromTexture(renderer, pos, &battle->enemy);
        } else {
             RenderVPetSprite(
                 renderer, 
                 battle->enemy.type,
-                oponentsPositioning.enemy.x + enemy_offset_x - (16.0f * sprite_scale), // Centraliza horizontalmente o sprite de 32px
-                oponentsPositioning.enemy.y + enemy_offset_y - (24.0f * sprite_scale), // Apoia a base do sprite no centro do tile
-                sprite_scale
+                oponentsPositioning.enemy.x + enemy_offset_x - (16.0f * battle->enemy.scale), // Centraliza horizontalmente o sprite de 32px
+                oponentsPositioning.enemy.y + enemy_offset_y - (24.0f * battle->enemy.scale), // Apoia a base do sprite no centro do tile
+                battle->enemy.scale
             );
        }       
     }
     
     if (battle->current_state != BATTLE_STATE_LOST) {
 
+        float dest_w = 64;
+        float dest_h = 150;
+
         Coordinates pos = {
             (oponentsPositioning.player.x + player_offset_x) - dest_w,
             (oponentsPositioning.player.y + player_offset_y) - dest_h
         };
-        RenderVpetBattleModeFromTexture(renderer, pos, &battle->player, sprite_scale);
+        RenderVpetBattleModeFromTexture(renderer, pos, &battle->player);
     }
 
     // --- Painéis de Status (HUD) ---
