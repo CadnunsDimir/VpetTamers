@@ -19,6 +19,7 @@ static const char *MAP_FILES[] = {
     "assets/Map2_Village.csv",
     "assets/Map3_Floresta_Mar.csv",
     "assets/Map4_Village_Inn_Map3.csv",
+    "assets/Map-5.csv",
 };
 
 #define TOTAL_MAPS_COUNT (sizeof(MAP_FILES) / sizeof(MAP_FILES[0]))
@@ -223,18 +224,25 @@ static const Color COLOR_DIALOG_BORDER = {200, 200, 220, 255};
 static const Color COLOR_MESSAGE_ERROR = {255, 75, 75, 255};
 static const Color COLOR_MESSAGE_WARNING = {255, 200, 40, 255};
 
+//TODO: mudar o nome da variavel para NON_WALKABLE_TILES
 static int WALKABLE_TILES[] = {
     300, 301, 302,  304, 306, 308, 309, 310, 
     348, //agua
     205, 375, //paredes hotel
     164, 165, 130, //balcão hotel
     160, 161, //livros hotel
+    940,941,942,943,939,938,937,936,932,933,935//entrada da caverna
+
+
 };
+
 
 // Define quantos inimigos serão gerados por mapa. podemos gerar zonas seguras como cidades e vilas
 static const int SPAWN_ENEMIES_LIMIT_PER_MAP[] = {
     10, //mapa 1
     0,   // mapa 2
-    16
+    16,
+    0,
+    10,
 };
 

@@ -6,12 +6,20 @@
         "."
     ],
     "fileStates": {
+        "assets/Map-5.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 148,
+                "y": 74
+            }
+        },
         "assets/Map1.tmx": {
             "scale": 0.9321875,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 260.6771706335903,
-                "y": 237.076768354006
+                "x": 260.1407978545089,
+                "y": 237.07676835400605
             }
         },
         "assets/Map2_Village.tmx": {
@@ -21,24 +29,24 @@
             "scale": 0.75,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 320,
-                "y": 239.3333333333333
+                "x": 189.33333333333337,
+                "y": 238.66666666666669
             }
         },
         "assets/Map3_Floresta_Mar.tmx": {
             "scale": 0.89359375,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 320.0559538380836,
-                "y": 304.9484175555167
+                "x": 166.74243748907153,
+                "y": 156.67074663402695
             }
         },
         "assets/Map4_Village_Inn_Map3.tmx": {
             "scale": 1.7654166666666666,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 504.97993863582724,
-                "y": 248.10007080481475
+                "x": 420.86381873967434,
+                "y": 215.24663677130047
             }
         },
         "assets/maps/Map3_Floresta_Mar.tmx": {
@@ -51,6 +59,60 @@
         },
         "assets/maps/tile2map32.tsx": {
             "scaleInDock": 1
+        },
+        "assets/new-maps/Mapa5_entrada_da_caverna.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 248,
+                "y": 143
+            }
+        },
+        "assets/new-maps/assets/tile2map32.tsx": {
+            "scaleInDock": 1
+        },
+        "assets/new-maps/entrada da caverna.tmx": {
+            "scale": 1.128125,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.73407202216072,
+                "y": 267.7008310249307
+            }
+        },
+        "assets/new-maps/sem título.tmx": {
+            "scale": 1.128125,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.73407202216072,
+                "y": 382.0498614958448
+            }
+        },
+        "assets/new-maps/tile2map32.tsx": {
+            "scaleInDock": 1
+        },
+        "assets/new-maps/vila.tmx": {
+            "scale": 1.1259259259259258,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 256.233552631579,
+                "y": 268.22368421052636
+            }
+        },
+        "assets/new-maps/vpetmon lendario mansao interior.tmx": {
+            "scale": 1.128125,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.73407202216072,
+                "y": 382.0498614958448
+            }
+        },
+        "assets/new-maps/vpetmon lendario mansao.tmx": {
+            "scale": 1.128125,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 255.73407202216072,
+                "y": 382.0498614958448
+            }
         },
         "assets/sprites/player.tsx": {
             "scaleInDock": 1,
@@ -84,12 +146,13 @@
             "scale": 0.9321875,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 319.6781763325511,
-                "y": 239.75863224941335
+                "x": 319.14180355346963,
+                "y": 239.22225947033192
             }
         }
     },
     "last.exportedFilePath": "C:/Users/tiago/dev-projects/GameDev/VPetTamers/assets",
+    "last.externalTilesetPath": "C:/Users/tiago/dev-projects/GameDev/VPetTamers/assets",
     "last.imagePath": "C:/Users/tiago/dev-projects/GameDev/GameLab/assets",
     "map.height": 15,
     "map.lastUsedExportFilter": "Arquivos CSV (*.csv)",
@@ -104,18 +167,18 @@
     ],
     "project": "VPetTamers.tiled-project",
     "recentFiles": [
-        "assets/tile2map32.tsx",
+        "fase1.tmx",
+        "assets/new-maps/sem título.tmx",
+        "assets/new-maps/vila.tmx",
+        "assets/new-maps/vpetmon lendario mansao interior.tmx",
+        "assets/new-maps/vpetmon lendario mansao.tmx",
+        "assets/Map4_Village_Inn_Map3.tmx",
         "assets/Map3_Floresta_Mar.tmx",
         "assets/Map2_Village.tmx",
-        "fase1.tmx",
-        "assets/Map4_Village_Inn_Map3.tmx",
-        "assets/sprites/player.tsx",
-        "assets/maps/Map3_Floresta_Mar.tmx",
         "assets/Map1.tmx",
-        "assets/tile2map16.tsx",
-        "assets/tile_set2.tsx",
-        "assets/tile_set.tsx",
-        "assets/tile_set4.tsx"
+        "assets/new-maps/entrada da caverna.tmx",
+        "assets/tile2map32.tsx",
+        "assets/sprites/player.tsx"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.margin": 0,

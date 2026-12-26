@@ -14,8 +14,13 @@ static const MapPortal MAPS_PORTALS[] = {
     {.origin_map_id = 2, .origin_pos = {.x = 6, .y = 5}, .dest_map_id = 4, .dest_pos = {.x = 7, .y = 9}},
     {.origin_map_id = 3, .origin_pos = {.x = 2, .y = 0}, .dest_map_id = 2, .dest_pos = {.x = 11, .y = 13}},
     {.origin_map_id = 3, .origin_pos = {.x = 3, .y = 0}, .dest_map_id = 2, .dest_pos = {.x = 12, .y = 13}},
-    {.origin_map_id = 4, .origin_pos = {.x = 7, .y = 10}, .dest_map_id = 2, .dest_pos = {.x = 6, .y = 6}},
+    {.origin_map_id = 4, .origin_pos = {.x = 7, .y = 10}, .dest_map_id = 2, .dest_pos = {.x = 6, .y = 6}}, 
+    {.origin_map_id = 3, .origin_pos = {.x = 9, .y = 14}, .dest_map_id = 5, .dest_pos = {.x = 3, .y = 1}},
+    {.origin_map_id = 3, .origin_pos = {.x = 10, .y = 14}, .dest_map_id = 5, .dest_pos = {.x = 4, .y = 1}},
+     {.origin_map_id = 5, .origin_pos = {.x = 3, .y = 0}, .dest_map_id = 3, .dest_pos = {.x = 9, .y = 13}},
+    {.origin_map_id = 5, .origin_pos = {.x = 4, .y = 0}, .dest_map_id = 3, .dest_pos = {.x = 10, .y = 13}},
 };
+
 
 #define MAPS_PORTALS_COUNT (sizeof(MAPS_PORTALS) / sizeof(MAPS_PORTALS[0]))
 
