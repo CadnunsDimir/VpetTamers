@@ -45,7 +45,7 @@ void ExplorationMode(SDL_Renderer* renderer, BattleSystem *battle_system, Player
 
         UpdateCamera(&map->camera, map->player_coordinates, player_width, player_height, map->width_tiles, map->height_tiles, SCALED_TILED_SIZE);
 
-        if (player->moving && map->current_map_id == 4 && map->player_coordinates.x == 9 && map->player_coordinates.y == 5)
+        if (player->moving && map->map_definition->map_id == 4 && map->player_coordinates.x == 9 && map->player_coordinates.y == 5)
         {
             state_machine->state = STATE_STORE_MENU;
             menu->store_type = STORE_TYPE_HOTEL;
@@ -62,7 +62,7 @@ void ExplorationMode(SDL_Renderer* renderer, BattleSystem *battle_system, Player
     }
 
     RenderTilemap(renderer, map->tileset_texture, map->camera, map->current_map);
-    RenderObjectOnMap(renderer, map->tileset_texture, map->camera, &map->object_tiles, map->current_map_id, &map->object_tiles_total);
+    RenderObjectOnMap(renderer, map->tileset_texture, map->camera, &map->object_tiles, map->map_definition->map_id, &map->object_tiles_total, &map->map_definition);
     // RenderPlayerUsingCode(renderer, player_coordinates, main_camera, SCALED_TILED_SIZE, player->moving);
     RenderEnemies(renderer, map->camera, map->spawned_mobs, map->spawned_mobs_size, SCALED_TILED_SIZE);
     RenderPlayerUsingSprites(renderer, player, map->player_coordinates, map->camera);
@@ -86,7 +86,7 @@ void ExplorationMode(SDL_Renderer* renderer, BattleSystem *battle_system, Player
 
     bool changed_map = false;
 
-    CheckMapPortals(&map->current_map_id, &map->player_coordinates, &changed_map);
+    CheckMapPortals(&map->player_coordinates, &changed_map, &map->map_definition);
 
     if (changed_map)
     {        

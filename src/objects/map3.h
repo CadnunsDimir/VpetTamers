@@ -8,22 +8,26 @@
 #define TREE_DEF_TILES_COUNT 9
 
 static const MapObject map3_tree1 =  {
-    .map_id = 3, 
     .pos = { 0, 5 },
     .tiles = TREE_DEF_TILES,
     .title_count = TREE_DEF_TILES_COUNT
 };
 
 static const MapObject map3_tree2 =  {
-    .map_id = 3, 
     .pos = { 3, 3 },
     .tiles = TREE_DEF_TILES,
     .title_count = TREE_DEF_TILES_COUNT
 };
 
 static const MapObject map3_tree3 =  {
-    .map_id = 3, 
     .pos = { 6, 12 },
     .tiles = TREE_DEF_TILES,
     .title_count = TREE_DEF_TILES_COUNT
+};
+
+// Agrupar os objetos do mapa 3 em uma constante
+static const MapObject MAP_3_OBJECTS[] = {
+    map3_tree1,
+    map3_tree2,
+    map3_tree3
 };

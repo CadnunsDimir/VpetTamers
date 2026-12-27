@@ -1,5 +1,4 @@
 static const MapObject map2_hotel =  {
-    .map_id = 2, 
     .pos = { 5, 1 },
     .tiles = {
         {224, 0, 0}, {225, 1, 0}, {226, 2, 0}, {227, 3, 0},
@@ -11,7 +10,6 @@ static const MapObject map2_hotel =  {
 };
 
 static const MapObject map2_hotel_2 =  {
-    .map_id = 2, 
     .pos = { 10, 2 },
     .tiles = {
         {224, 0, 0}, {225, 1, 0}, {226, 2, 0}, {227, 3, 0},
@@ -23,3 +21,8 @@ static const MapObject map2_hotel_2 =  {
     .title_count = 0 //isso desabilita a criação do objeto
 };
 
+// Agrupar os objetos do mapa 2 em uma constante
+static const MapObject MAP_2_OBJECTS[] = {
+    map2_hotel,
+    map2_hotel_2
+};
