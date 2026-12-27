@@ -309,6 +309,7 @@ static const VPet ENEMY_JAGUARETEMON = {
     .level = 3,
     .vpetcoin_reward = 10,
     .texture_file = "",
+    .scale = 3.0f,
     .texture = NULL
 };
 
@@ -321,7 +322,10 @@ static const VPet ENEMY_JAGUAPIRUMON = {
     .type = PET_JAGUAPIRUMON,
     .level = 2,
     .vpetcoin_reward = 7,
-    .texture_file = "",
+    .texture_col = 1,
+    .texture_row = 3,
+    .texture_file = "assets/jaguapiru_sprite.png",
+    .scale = 3.0f,
     .texture = NULL
 };
 
@@ -337,6 +341,7 @@ static const VPet ENEMY_RYGUASUMON = {
     .texture_col = 0,
     .texture_row = 3,
     .texture_file = "assets/ruguasumon_sprite.png",
+    .scale = 1.0f,
     .texture = NULL
 };
 

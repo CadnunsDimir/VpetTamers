@@ -1,23 +1,19 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <stdbool.h>
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 
-static const MapPortal MAPS_PORTALS[] = {
-    {.origin_map_id = 1, .origin_pos = {.x = 19, .y = 10}, .dest_map_id = 2, .dest_pos = {.x = 1, .y = 6}},
-    {.origin_map_id = 1, .origin_pos = {.x = 19, .y = 11}, .dest_map_id = 2, .dest_pos = {.x = 1, .y = 7}},
-    {.origin_map_id = 2, .origin_pos = {.x = 0, .y = 6}, .dest_map_id = 1, .dest_pos = {.x = 18, .y = 10}},
-    {.origin_map_id = 2, .origin_pos = {.x = 0, .y = 7}, .dest_map_id = 1, .dest_pos = {.x = 18, .y = 11}},
-    {.origin_map_id = 2, .origin_pos = {.x = 11, .y = 14}, .dest_map_id = 3, .dest_pos = {.x = 2, .y = 1}},
-    {.origin_map_id = 2, .origin_pos = {.x = 12, .y = 14}, .dest_map_id = 3, .dest_pos = {.x = 3, .y = 1}},
-    {.origin_map_id = 2, .origin_pos = {.x = 6, .y = 5}, .dest_map_id = 4, .dest_pos = {.x = 7, .y = 9}},
-    {.origin_map_id = 3, .origin_pos = {.x = 2, .y = 0}, .dest_map_id = 2, .dest_pos = {.x = 11, .y = 13}},
-    {.origin_map_id = 3, .origin_pos = {.x = 3, .y = 0}, .dest_map_id = 2, .dest_pos = {.x = 12, .y = 13}},
-    {.origin_map_id = 4, .origin_pos = {.x = 7, .y = 10}, .dest_map_id = 2, .dest_pos = {.x = 6, .y = 6}},
-};
+MapMob* SpawnMobs(MapState *map);
 
-#define MAPS_PORTALS_COUNT (sizeof(MAPS_PORTALS) / sizeof(MAPS_PORTALS[0]))
+MapDefinition* GetMapDefinitionById(int map_id) {
+    for (int i = 0; i < MAP_DEFINITION_COUNT; i++) {
+        if (MAP_DEFINITION[i].map_id == map_id) {
+            return &MAP_DEFINITION[i];
+        }
+    }
+    // Retorna o primeiro mapa como padrão caso não encontre
+    return &MAP_DEFINITION[0];
+}
 
 bool LoadTileset(SDL_Renderer* renderer, SDL_Texture** tileset_texture, const char* filepath) {
     // Carrega o PNG do tileset diretamente como textura na GPU
@@ -35,7 +31,7 @@ bool LoadTileset(SDL_Renderer* renderer, SDL_Texture** tileset_texture, const ch
     return true;
 }
 
-bool LoadMapFromCSV(const char* filepath, int world_map[TOTAL_MAPS_COUNT][TILED_MAP_HEIGHT][TILED_MAP_WIDTH], int map_code) {
+bool LoadMapFromCSV(const char* filepath, int world_map[MAP_DEFINITION_COUNT][TILED_MAP_HEIGHT][TILED_MAP_WIDTH], int map_code) {
     FILE* file = fopen(filepath, "r");
     if (!file) {
         printf("Erro ao abrir o arquivo de mapa: %s\n", filepath);
@@ -59,9 +55,8 @@ bool LoadMapFromCSV(const char* filepath, int world_map[TOTAL_MAPS_COUNT][TILED_
 }
 
 void UpdateMap(MapState *map) {
-    memcpy(map->current_map, map->world_map[map->current_map_id-1], sizeof(map->current_map));
+    memcpy(map->current_map, map->world_map[map->map_definition->map_id-1], sizeof(map->current_map));
     if (map->spawned_mobs) { free(map->spawned_mobs); map->spawned_mobs = NULL; }
-    map->spawn_enemies_limit = SPAWN_ENEMIES_LIMIT_PER_MAP[map->current_map_id - 1];
     map->spawned_mobs = SpawnMobs(map);
 }
 
@@ -193,7 +188,8 @@ void RenderObjectOnMap(
     Camera cam,
     Coordinates** object_tiles, // Ponteiro para o ponteiro da main
     int current_map_id,
-    int* total_objects          // Ponteiro para a contagem da main
+    int* total_objects,          // Ponteiro para a contagem da main
+    MapDefinition** map_definition
 ){
     if (!object_tiles || !total_objects) return;
 
@@ -202,10 +198,8 @@ void RenderObjectOnMap(
 
     // 2. Calcula quantos tiles no total o mapa atual precisa alocar
     int total_needed_tiles = 0;
-    for (size_t i = 0; i < ALL_OBJECTS_ON_MAPS_COUNT; i++) {
-        if (ALL_OBJECTS_ON_MAPS[i].map_id == current_map_id) {
-            total_needed_tiles += ALL_OBJECTS_ON_MAPS[i].title_count; // (Atentar ao typo 'title_count' vs 'tile_count')
-        }
+    for (size_t i = 0; i < (*map_definition)->objects_count; i++) {
+       total_needed_tiles += (*map_definition)->objects[i].title_count; // (Atentar ao typo 'title_count' vs 'tile_count')
     }
 
     // 3. Se o mapa atual não tem objetos, libera a memória anterior e encerra
@@ -227,37 +221,33 @@ void RenderObjectOnMap(
 
     // 5. Renderiza cada objeto. O RenderObject vai preencher o array sequencialmente
     //    conforme o *total_objects for sendo incrementado (de 0 até total_needed_tiles).
-    for (size_t i = 0; i < ALL_OBJECTS_ON_MAPS_COUNT; i++)
+    for (size_t i = 0; i < (*map_definition)->objects_count; i++)
     {
-        if (ALL_OBJECTS_ON_MAPS[i].map_id == current_map_id)
-        {        
-            RenderObject(
+       RenderObject(
                 renderer,
                 tileset_texture, 
                 cam,
-                ALL_OBJECTS_ON_MAPS[i].pos,
-                ALL_OBJECTS_ON_MAPS[i].tiles,
-                ALL_OBJECTS_ON_MAPS[i].title_count,
+                (*map_definition)->objects[i].pos,
+                (*map_definition)->objects[i].tiles,
+                (*map_definition)->objects[i].title_count,
                 object_tiles,    // Já é Coordinates**, passa direto
                 total_objects    // O RenderObject vai inserindo a partir de *total_objects
-            );
-        }        
+            );       
     }    
 }
 
-void CheckMapPortals(int *current_map_id, Coordinates *player_coordinates, bool *changed_map){
-    if (!current_map_id || !player_coordinates || !changed_map) return;
+void CheckMapPortals(Coordinates *player_coordinates, bool *changed_map, MapDefinition** map_definition){
+    if (!player_coordinates || !changed_map || !map_definition || !*map_definition) return;
 
-    for (size_t i = 0; i < MAPS_PORTALS_COUNT; i++)
+    for (size_t i = 0; i < (*map_definition)->portals_count; i++)
     {
         if (
-            *current_map_id == MAPS_PORTALS[i].origin_map_id &&  // Adicionado '*' aqui
-            player_coordinates->x == MAPS_PORTALS[i].origin_pos.x && 
-            player_coordinates->y == MAPS_PORTALS[i].origin_pos.y)
-        {
-            *current_map_id = MAPS_PORTALS[i].dest_map_id;
-            player_coordinates->x = MAPS_PORTALS[i].dest_pos.x;
-            player_coordinates->y = MAPS_PORTALS[i].dest_pos.y;
+            player_coordinates->x == (*map_definition)->portals[i].origin_pos.x && 
+            player_coordinates->y == (*map_definition)->portals[i].origin_pos.y)
+        {            
+            player_coordinates->x = (*map_definition)->portals[i].dest_pos.x;
+            player_coordinates->y = (*map_definition)->portals[i].dest_pos.y;
+            *map_definition = GetMapDefinitionById((*map_definition)->portals[i].dest_map_id);
             *changed_map = true;
             break; // Boa prática: sai do loop assim que encontrar o portal correspondente
         }

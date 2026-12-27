@@ -1,6 +1,5 @@
 //cama
 static const MapObject map4_hotel_bed =  {
-    .map_id = 4, 
     .pos = { 14, 7 },
     .tiles = {
         {342, 0, 0}, {343, 1, 0},
@@ -8,4 +7,8 @@ static const MapObject map4_hotel_bed =  {
         {350, 0, 2}, {351, 1, 2},        
     },
     .title_count = 6
+};
+
+static const MapObject MAP_4_OBJECTS[] = {
+    map4_hotel_bed
 };

@@ -533,7 +533,7 @@ MapMob* SpawnMobs(MapState *map) {
     MapMob *mob_array = malloc(capacidade * sizeof(MapMob));
     if (!mob_array) return NULL; // Boa prática: verificar se o malloc falhou
     
-    for (int i = 0; i < map->spawn_enemies_limit; i++) {
+    for (int i = 0; i < map->map_definition->spawn_enemies_limit; i++) {
         if (mob_array_size >= capacidade) {
             capacidade *= 2;
             // CORREÇÃO 2: Usar sizeof(MapMob) no realloc
@@ -573,7 +573,7 @@ MapMob* SpawnMobs(MapState *map) {
     // Não te esqueças de preencher o ponteiro de tamanho no final
     map->spawned_mobs_size = mob_array_size;
 
-    return mob_array;
+    return mob_array; // Retorna um ponteiro para o ponteiro do array de mobs
 }
 
 void RenderEnemies(SDL_Renderer* renderer, Camera cam, MapMob mobs[], int mob_count, float scaled_tile) {

@@ -8,10 +8,10 @@
 #include "game.h"
 #include "sound/init.h"
 #include "vpets/vpets.h"
+#include "maps_definition.h"
+#include "maps.h"
 #include "state/load_save_game.h"
 #include "functions.h"
-#include "objects/objects.h"
-#include "maps.h"
 #include "player_animation.h"
 #include "battle_mode.h"
 #include "menus/game_logo.h"
@@ -31,7 +31,6 @@ int main(int argc, char* argv[]) {
     SDL_Window* window = NULL;
     SDL_Renderer* renderer = NULL;
     SDL_Texture* game_logo = NULL;
-    SDL_Texture* tileset_texture = NULL;
     SDL_Gamepad* gamepad_connection = NULL;
     SDL_Surface *main_character_surface = NULL;
 
@@ -50,10 +49,10 @@ int main(int argc, char* argv[]) {
         }
     };
 
-    int world_map[TOTAL_MAPS_COUNT][TILED_MAP_HEIGHT][TILED_MAP_WIDTH];
+    int world_map[MAP_DEFINITION_COUNT][TILED_MAP_HEIGHT][TILED_MAP_WIDTH];
 
     MapState map_state = {
-        .tileset_texture = tileset_texture,
+        .tileset_texture = NULL,
         .world_map = world_map,
         .player_coordinates = { 5, 5 }, 
         .enemy_coordinates = { 0, 0 },
@@ -88,7 +87,8 @@ int main(int argc, char* argv[]) {
         .type = PET_BK_MBARACAJAMON,
         .texture_file = "assets/bk_mbaracajmon_bg_transparent_sprite.png",
         .texture_col = 0,
-        .texture_row = 4
+        .texture_row = 4,
+        .scale = 1.0f,
     };
 
     BattleSystem battle_system = {
@@ -126,7 +126,7 @@ int main(int argc, char* argv[]) {
         printf("Erro ao carregar logo\n");
     }
 
-    if (!LoadTileset(renderer, &tileset_texture, "assets/tile2map32.png")) {
+    if (!LoadTileset(renderer, &map_state.tileset_texture, "assets/tile2map32.png")) {
         printf("Erro ler tileset: %s\n", SDL_GetError());
         goto cleanup; // Usa rótulo de limpeza para não vazar recursos
     }
@@ -135,14 +135,15 @@ int main(int argc, char* argv[]) {
         goto cleanup;
     }
 
-    for (size_t i = 0; i < TOTAL_MAPS_COUNT; i++) {
-        int map_id = i+1;
-        printf("Carregando Map %d (%s)...\n", map_id, MAP_FILES[i]);
-        if (!LoadMapFromCSV(MAP_FILES[i], world_map, map_id)) {
-            printf("Erro ao carregar mapa %d (%s)\n", map_id, MAP_FILES[i]);
+    for (size_t i = 0; i < MAP_DEFINITION_COUNT; i++) {
+        int map_id = MAP_DEFINITION[i].map_id;
+        char* map_file = MAP_DEFINITION[i].map_tiles_file;
+        printf("Carregando Map %d (%s)...\n", map_id, map_file);
+        if (!LoadMapFromCSV(map_file, world_map, map_id)) {
+            printf("Erro ao carregar mapa %d (%s)\n", map_id, map_file);
             goto cleanup;
         } else{
-            printf("Mapa %d (%s) carregado com sucesso!\n", map_id, MAP_FILES[i]);
+            printf("Mapa %d (%s) carregado com sucesso!\n", map_id, map_file);
         }
     }    
 
@@ -236,13 +237,13 @@ int main(int argc, char* argv[]) {
 
             if (gamepad.triggered_confirm) {
                 if (menu.selected_option == 0) {
-                    map_state.current_map_id = 1;
+                    map_state.map_definition = GetMapDefinitionById(1);
                     state_machine.state = STATE_MAP;
                 } else if (menu.selected_option == 1) {
                     LoadGame(
                         state_machine.save_data_file, 
                         &map_state.player_coordinates, 
-                        &map_state.current_map_id,
+                        &map_state.map_definition,
                         &battle_system.player,
                         &battle_system.player_vpetcoin_balance
                     );
@@ -328,7 +329,7 @@ int main(int argc, char* argv[]) {
             SaveGame(
                 state_machine.save_data_file,
                 map_state.player_coordinates,
-                map_state.current_map_id,
+                *map_state.map_definition,
                 battle_system.player,
                 battle_system.player_vpetcoin_balance);
 

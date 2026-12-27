@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-bool SaveGame(const char* filename, Coordinates player_pos, int current_map_id, VPet vpet, float vpetcoin) {
+bool SaveGame(const char* filename, Coordinates player_pos, MapDefinition map_definition, VPet vpet, float vpetcoin) {
     printf("[SaveGame] Salvando estado em %s", filename);
     FILE* file = fopen(filename, "wb"); // "wb" = write binary
     if (!file) {
@@ -11,7 +11,7 @@ bool SaveGame(const char* filename, Coordinates player_pos, int current_map_id, 
 
     SaveData data = {
         .player_pos = player_pos,
-        .current_map_id = current_map_id,        
+        .current_map_id = map_definition.map_id,        
         .vpt = vpet,
         .vpetcoin = vpetcoin
     };
@@ -28,7 +28,7 @@ bool SaveGame(const char* filename, Coordinates player_pos, int current_map_id, 
     return false;
 }
 
-bool LoadGame(const char* filename, Coordinates* player_pos, int* current_map_id, VPet* vpet, float* vpetcoin_balance) {
+bool LoadGame(const char* filename, Coordinates* player_pos, MapDefinition** map_definition, VPet* vpet, float* vpetcoin_balance) {
     FILE* file = fopen(filename, "rb"); // "rb" = read binary
     if (!file) {
         printf("[LoadGame] Nenhum save encontrado em '%s'.\n", filename);
@@ -42,7 +42,7 @@ bool LoadGame(const char* filename, Coordinates* player_pos, int* current_map_id
     if (read_count == 1) {
         // Restaura os valores para o jogo
         *player_pos = data.player_pos;
-        *current_map_id = data.current_map_id;
+        *map_definition = GetMapDefinitionById(data.current_map_id);
         *vpet = data.vpt;
         *vpetcoin_balance = data.vpetcoin;
 
@@ -52,3 +52,4 @@ bool LoadGame(const char* filename, Coordinates* player_pos, int* current_map_id
 
     return false;
 }
+
